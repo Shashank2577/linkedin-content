@@ -8,8 +8,8 @@ const LI_DATA = {
     "headline": "Principal Architect – AI @ Taazaa · production agentic AI (microservices, LLMs, MCP, RAG)"
   },
   "analysis": {
-    "updatedAt": "2026-11-23",
-    "text": "Nov 23: this week's 19 posts trace the shift from model capability to evidence and control. Monday's launches set a new price-performance line (GPT-6.2 Astra, MAI Code 2, Gemini 4 Neon). Tuesday's Anthropic IPO and OpenAI evaluator agreements put capital and audit access around the models. Wednesday's OpenClaw, MAI Cyber and AWS Quick move execution into local, cheap and background runtimes. Thursday's shared robots token, Microsoft transparency initiative and Maia 200 bring policy and compute into the stack. Friday covers blocker deception and licensed weights. The weekend turns it into two arguments: cost per accepted task, and the agent stack as a procurement stack. Every claim links a primary source.",
+    "updatedAt": "2026-12-04",
+    "text": "Dec 4: week of Dec 7-10, 2026, four sourced posts. Monday: Gemini API mid-conversation instructions and tool updates keep the prompt cache intact (public preview). Tuesday: eight vendors sign a one-sentence post-quantum cryptography statement; no imminent risk, accelerate anyway, AI angle kept separate. Wednesday: Gemini 4 Live + Live Translate, 0.39s to first audio, what '3x faster' doesn't buy, production checklist. Thursday: MiniMax M4, 2.74T/66B, $0.80/$3.10, open-weight not yet released, vendor claims vs own caveats. Every claim links a primary source. Nothing is posted to LinkedIn.",
     "winners": [],
     "watchouts": []
   },
@@ -2425,6 +2425,144 @@ const LI_DATA = {
       ],
       "body": "If you're still buying one model and calling it an agent architecture, stop.\n\nThe agent stack is splitting into three layers. Control, execution, memory.\n\nControl is where you decide what the agent can do and how to stop it. OpenAI's Control Room checks every inference request against a job_id and fails closed if the control plane goes down. Anthropic's self-hosted Managed Agents puts the harness, sandbox, credentials, and session history in your VPC. Control is now a deployment choice.\n\nExecution is multi-model by default. Google's Orchestrator switches between Carbon and Hydrogen in one session. /swarm runs planners, workers, and verifiers in parallel. Muse Ember is priced for high-volume subagent calls.\n\nMemory is where experience persists. Anthropic's memory work separates transcripts, notes, wikis, and injected context, with a dreaming loop that corrects notes against transcripts. Claude Meetings writes the artifact during the call, so the meeting itself becomes memory.\n\nThe teams that get value decide three things: where the control plane runs, which model handles each step, and what the agent remembers.\n\nI'd have that conversation before adding another agent.\n\nSources:\nhttps://openai.com/index/control-room/\nhttps://claude.com/resources/articles/self-hosted-claude-managed-agents\nhttps://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/\nhttps://www.anthropic.com/research/components-of-agent-memory",
       "bodyNote": "Synthesis across vendor announcements. The three-layer framing is the author's, not a vendor taxonomy. Control Room covers research workloads, while self-hosted Managed Agents is in private beta."
+    },
+    {
+      "week": "dec7",
+      "linkedinUrl": null,
+      "metrics": null,
+      "firstComment": null,
+      "status": "drafted",
+      "format": "text",
+      "id": "2026-12-07-a-gemini-mid-conversation",
+      "date": "2026-12-07",
+      "day": "MON",
+      "slot": "A",
+      "time": "8:30am IST",
+      "type": "NEWS ANALYSIS",
+      "hookId": 10,
+      "hookName": "The Receipt",
+      "title": "Mid-conversation instructions. Prompt cache intact.",
+      "firstLine": "Mid-conversation instructions. Prompt cache intact.",
+      "angle": "Google's Gemini API (public preview, Dec 3, all Gemini 4 models, Interactions API v1beta) lets you change system instructions or function tools mid-session with a system_input step without invalidating the prompt cache. Previously you sneaked rules in as user messages (lower authority, spoofable) or rewrote top-level instructions (cache invalidated, full re-read, more tokens and latency). No separate fee; standard input rates; cached-token rates still apply; only function tools, not MCP; app must still authorize every call on the backend; keep untrusted content out of system_input.",
+      "anchor": {
+        "title": "Google: Introducing mid-conversation instructions in the Gemini API (Dec 3, 2026)",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+      },
+      "also": [],
+      "people": ["Google", "Gemini"],
+      "tag": "no",
+      "stack": [
+        "brandjack: Gemini API launch, redirected to production reliability",
+        "hot take: orchestration control, not a security boundary",
+        "trend-ride: dynamic permissions on a live agent"
+      ],
+      "body": "Mid-conversation instructions. Prompt cache intact.\n\nGoogle's Gemini API now lets you change system instructions or tools mid-session, in public preview across all Gemini 4 models through the Interactions API (v1beta). Published December 3.\n\nUntil now you had two bad options. Sneak new rules in as a user message, which carries less authority and can be spoofed. Or rewrite the top-level system instruction, which invalidates the cache: the model re-reads the whole conversation, and you pay for it in tokens and latency.\n\nThe new system_input step sits before user_input at any turn. Same authority as your top-level instruction. Takes precedence over user messages. Earlier turns stay cached. Keep your top-level system_instruction unchanged and use added_tools / removed_tools to change which function tools are callable.\n\nNo separate fee. Standard input rates. Cached-token rates still apply. Only function tools, not MCP servers.\n\nThe catch Google prints itself: system_input is an orchestration control, not a security boundary. Authorize every function call on the backend. Keep untrusted external or end-user content out of system_input.\n\nBefore you wire this up, audit which instructions must stay immutable.\n\nSource:\nhttps://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "bodyNote": "Numbers and claims from Google's Dec 3 post. Public preview across all Gemini 4 models via Interactions API v1beta; only function tools, not MCP. No fabricated benchmarks."
+    },
+    {
+      "week": "dec7",
+      "linkedinUrl": null,
+      "metrics": null,
+      "firstComment": null,
+      "status": "drafted",
+      "format": "text",
+      "id": "2026-12-08-a-post-quantum",
+      "date": "2026-12-08",
+      "day": "TUE",
+      "slot": "A",
+      "time": "8:30am IST",
+      "type": "OPINION",
+      "hookId": 1,
+      "hookName": "Contrarian Take",
+      "title": "No imminent risk. Accelerate migration anyway.",
+      "firstLine": "No imminent risk. Accelerate migration anyway.",
+      "angle": "On Dec 2, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle signed a joint statement backing NIST PQC standards and accelerating migration. The joint statement itself is silent on AI; the AI-threat claims are in a SEPARATE NSA/CISA/ONCD statement, which also says recent AI advances do not present an immediate and widespread threat. Hot take: this is procurement and compliance, not crypto research. Practical read: inventory crypto in your stack and agents; the statement sets no deadline; UK/US goal 2031 for high-value data, Cloudflare moved to 2027.",
+      "anchor": {
+        "title": "Joint statement on transition to post-quantum cryptography (OpenAI, Dec 2, 2026)",
+        "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+      },
+      "also": [
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+        "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
+        "https://apnews.com/article/ai-artificial-intelligence-encryption-security-a3b2a091e71e6ab8c166fe07f1cbe0cf"
+      ],
+      "people": ["Amazon", "Anthropic", "Apple", "Cloudflare", "Google", "Microsoft", "OpenAI", "Oracle"],
+      "tag": "no",
+      "stack": [
+        "brandjack: multi-vendor security cycle, redirected to production control",
+        "namejack: quote the one-sentence joint statement verbatim",
+        "hot take: procurement and compliance, not crypto research",
+        "honest limit: no imminent risk and accelerate are both true"
+      ],
+      "body": "No imminent risk. Accelerate migration anyway.\n\nOn December 2, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle signed a joint statement. The whole thing is one sentence.\n\nWe strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible.\n\nRead it carefully. The joint statement is not about AI. It's not about a broken cipher. It sets no deadline. Eight companies that sell you models and cloud are telling you to move faster on a standard that already exists.\n\nThe AI angle lives in a SEPARATE statement from the NSA, CISA and the Office of the National Cyber Director. It says recent AI advances do not present an immediate and widespread threat to cryptography, AND that mathematical problem-solving by frontier models has real implications for digital security. Both are true.\n\nMy read: stop treating this as a 2031 cleanup. It's procurement and compliance. Inventory every place your stack and your agents do TLS, signing, or key exchange. Check what your vendors have already moved. The signers just told you their own timelines.\n\nPut a PQC migration line on this quarter's list.\n\nSource:\nhttps://openai.com/index/joint-statement-post-quantum-cryptography/",
+      "bodyNote": "Joint statement verified on OpenAI + Anthropic + Google pages and AP. Note discrepancy: Anthropic's copy lists Meta as an additional signer; OpenAI's and Google's copies list eight. Used the eight-signer version. AI-threat claims attributed to the separate NSA/CISA/ONCD statement, not the joint one. No deadline in the joint statement; 2031 goal and Cloudflare 2027 are from AP, not the signers' text."
+    },
+    {
+      "week": "dec7",
+      "linkedinUrl": null,
+      "metrics": null,
+      "firstComment": null,
+      "status": "drafted",
+      "format": "text",
+      "id": "2026-12-09-a-gemini-live-rollout",
+      "date": "2026-12-09",
+      "day": "WED",
+      "slot": "A",
+      "time": "8:30am IST",
+      "type": "TEACH",
+      "hookId": 21,
+      "hookName": "The Direct Value",
+      "title": "Gemini 4 Live: 0.39s to first audio. What '3x faster' actually buys you.",
+      "firstLine": "Gemini 4 Live: 0.39s to first audio. What '3x faster' actually buys you.",
+      "angle": "Google shipped Gemini 4 Live + Gemini 4 Live Translate (Dec 2). Verified numbers: time to first audio down to 0.39s from over a second; over 3x faster than Gemini 3.8 Live; adjustable thinking; Live Translate cuts initial latency from over 3s to under 2s across 70+ languages; 2000+ voices; custom voice replication for Tier 3 with verbal consent + safety; SynthID watermark; proactive video in preview. Rollout truth: devs in preview, enterprises coming soon, not everything is GA. Teach a production reading + checklist.",
+      "anchor": {
+        "title": "Google: Introducing Gemini 4 Live and Gemini 4 Live Translate (Dec 2, 2026)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      },
+      "also": [],
+      "people": ["Google", "Gemini"],
+      "tag": "no",
+      "stack": [
+        "brandjack: Gemini Live launch, redirected to production voice agents",
+        "trend-ride: real-time multimodal agents",
+        "honest limit: preview vs coming soon vs GA"
+      ],
+      "body": "Gemini 4 Live: 0.39s to first audio. What '3x faster' actually buys you.\n\nGoogle shipped Gemini 4 Live and Gemini 4 Live Translate on December 2. The number everyone will quote: time to first audio down to 0.39 seconds, from over a second, more than 3x faster than Gemini 3.8 Live.\n\nBefore you rebuild your voice agent, read what '3x faster' doesn't say.\n\nLatency to first audio is not task completion. Gemini pairs speed with a higher thinking level you can toggle; a fast first word can still precede a slow answer. Those translation numbers are Google's evals on 1,500 segments, not your phone line.\n\nRollout is uneven. Developers get a preview in Google AI Studio and the Gemini Live API. Enterprises are 'coming soon' on Gemini for business. Custom voice replication is Tier 3 only, with verbal consent verification.\n\nLive Translate cuts initial translation wait from over 3 seconds to under 2 across 70+ languages. Confirm it on your accent.\n\nProduction checklist for this week:\n1. measure time to first audio AND time to completed task, separately\n2. toggle thinking level per intent\n3. pin a preset voice; gate custom voice on consent\n4. verify rollout tier before promising a customer\n5. keep a human-confirm step on any action\n\nShip the measurement before you ship the marketing number.\n\nSource:\nhttps://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "bodyNote": "Numbers verified on Google's Dec 2 page: 0.39s first audio, >3x vs 3.8 Live, >1s previous, Live Translate >3s-><2s, 70+ langs, 2000+ voices, 1500-seg/12-pair eval, SynthID, Tier 3 custom voice, preview vs coming-soon. Checklist items are the author's, not Google's. Not called a guarantee of task quality."
+    },
+    {
+      "week": "dec7",
+      "linkedinUrl": null,
+      "metrics": null,
+      "firstComment": null,
+      "status": "drafted",
+      "format": "text",
+      "id": "2026-12-10-a-minimax-m4",
+      "date": "2026-12-10",
+      "day": "THU",
+      "slot": "A",
+      "time": "8:30am IST",
+      "type": "NEWS ANALYSIS",
+      "hookId": 10,
+      "hookName": "The Receipt",
+      "title": "2.74T parameters. 66B active. $0.80 per million input tokens.",
+      "firstLine": "2.74T parameters. 66B active. $0.80 per million input tokens.",
+      "angle": "MiniMax M4 (Dec 3-4, official blog + GitHub): natively multimodal MoE, 2.74T total / 66B active, 1M context, open-weight but weights 'to follow/soon' not released; MSA2 + MFlashKV KV-cache offload to SSD; runs across chip ecosystems incl Huawei 950DT + T-Head; API $0.80 in / $3.10 out / $0.05 cached per 1M; 100 TPS; model ID MiniMax-M4. Honest catches: 'most intelligent' is vendor claim; gap vs very best overseas acknowledged; cybersecurity caps attenuated, separate Cyber edition; open-weight not yet open.",
+      "anchor": {
+        "title": "MiniMax: M4 - The Intelligence Frontier Under Compute Constraints (Dec 4, 2026)",
+        "url": "https://www.minimax.io/blog/m4"
+      },
+      "also": ["https://github.com/MiniMax-AI/MiniMax-M4/"],
+      "people": ["MiniMax", "Huawei"],
+      "tag": "no",
+      "stack": [
+        "newsjack: MiniMax M4 launch, within 24-48h window",
+        "hot take: open-weight label, weights not released",
+        "honest limit: vendor benchmarks, gap acknowledged, cyber caps attenuated",
+        "trend-ride: runs across chip ecosystems"
+      ],
+      "body": "2.74T parameters. 66B active. $0.80 per million input tokens.\n\nMiniMax shipped M4 on December 3. Natively multimodal mixture-of-experts. 2.74 trillion total parameters, 66 billion active per token, 1-million-token context. API pricing $0.80 in, $3.10 out, $0.05 cached, per million. 100 tokens per second. Model ID MiniMax-M4.\n\nThe engineering is the interesting part, not the leaderboard. MSA2 sparse attention plus MFlashKV cuts per-token KV cache 4x and offloads most of it to SSD. That's how a 2.74T model runs on hardware that can't hold it. It runs across chip families, including Huawei 950DT and T-Head, not just NVIDIA.\n\nNow read the catches, because they're in the source.\n\nOpen-weight is a promise here, not a fact. Weights are 'to follow' / 'release soon.' Not yet downloadable.\n\n'Most intelligent model we have ever trained' is MiniMax's claim on MiniMax's benchmarks. The same page says a gap remains vs the very best overseas models.\n\nCybersecurity capabilities are attenuated in the public model. A separate Cyber edition goes to vetted security research.\n\nPrice is not task cost. 2.74T total doesn't mean 2.74T active, and cheap input doesn't erase output, retries, and verification. Measure cost per accepted task.\n\nSource:\nhttps://www.minimax.io/blog/m4",
+      "bodyNote": "Verified on MiniMax official blog + GitHub repo. Weights not yet released. Pricing from MiniMax page. Benchmarks are vendor-run; honest limits quoted from source. Cost-per-accepted-task framing is author's."
     }
   ]
 };
